@@ -16,9 +16,9 @@
         </div>
     </section>
 
-    {{-- Filter & Pencarian --}}
+  {{-- Filter & Pencarian --}}
     <section class="w-full px-6 sm:px-8 lg:px-16 pt-2 pb-6 bg-gradient-to-b from-[#0F172A] via-[#0F172A] to-[#F8FAFC] relative z-10">
-        <form method="GET" action="{{ url()->current() }}" class="max-w-7xl mx-auto bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <form method="GET" action="{{ url()->current() }}" class="max-w-7xl mx-auto bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-4 sm:p-5">
             @php
             $currentSearch = trim((string) request('q', $search ?? ''));
             $activeCat = strtolower(trim((string) request('category', $category ?? 'all')));
@@ -34,7 +34,9 @@
                 </div>
 
                 <div class="md:col-span-4">
-                    <select name="category" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#84CC16]">
+                    <select name="category"
+                        onchange="this.form.submit()"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#84CC16]">
                         <option value="all" {{ $activeCat === 'all' ? 'selected' : '' }}>Semua Olahraga</option>
                         <option value="futsal" {{ $activeCat === 'futsal' ? 'selected' : '' }}>Futsal</option>
                         <option value="badminton" {{ $activeCat === 'badminton' ? 'selected' : '' }}>Badminton</option>
@@ -50,37 +52,6 @@
                         Cari Arena
                     </button>
                 </div>
-            </div>
-
-            {{-- Filter Cepat Kategori --}}
-            @php
-            $quickCategories = [
-            'all' => 'Semua',
-            'badminton' => 'Badminton',
-            'futsal' => 'Futsal',
-            'mini-soccer' => 'Mini Soccer',
-            'basket' => 'Basket',
-            'padel' => 'Padel',
-            ];
-            @endphp
-            <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                <span class="text-slate-500 font-medium mr-1">Pilihan Cepat:</span>
-                @foreach($quickCategories as $slug => $label)
-                @php
-                $queryParams = [];
-                if ($slug !== 'all') {
-                $queryParams['category'] = $slug;
-                }
-                if ($currentSearch !== '') {
-                $queryParams['q'] = $currentSearch;
-                }
-                $quickUrl = url()->current() . (!empty($queryParams) ? '?' . http_build_query($queryParams) : '');
-                @endphp
-                <a href="{{ $quickUrl }}"
-                    class="px-3 py-1.5 rounded-full font-semibold transition {{ $activeCat === $slug ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                    {{ $label }}
-                </a>
-                @endforeach
             </div>
         </form>
     </section>
