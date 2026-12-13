@@ -33,11 +33,11 @@
                 </a>
 
                 <a href="{{ route('customer.orders.index') }}"
-                    class="px-4 py-2 rounded-full hover:text-white transition">
+                    class="px-4 py-2 rounded-full transition {{ request()->routeIs('customer.orders.index') ? 'bg-[#84CC16] text-slate-950 font-bold shadow-[0_0_20px_rgba(132,204,22,0.35)]' : 'hover:text-white' }}">
                     Pesanan Saya
                 </a>
 
-                @if(auth()->user()?->hasRole('customer') && \Illuminate\Support\Facades\Route::has('customer.extra.notifications'))<a class="px-3 py-2 rounded-full hover:text-white" href="{{ route('customer.extra.notifications') }}">Notifikasi</a>@endif
+                @if(auth()->user()?->hasRole('customer') && \Illuminate\Support\Facades\Route::has('customer.extra.notifications'))<a class="px-4 py-2 rounded-full transition {{ request()->routeIs('customer.extra.notifications') ? 'bg-[#84CC16] text-slate-950 font-bold shadow-[0_0_20px_rgba(132,204,22,0.35)]' : 'hover:text-white' }}" href="{{ route('customer.extra.notifications') }}">Notifikasi</a>@endif
                 <a href="{{ route('support.index') }}"
                     class="px-4 py-2 rounded-full hover:text-white transition">
                     Bantuan
