@@ -49,6 +49,8 @@
         <p class="mt-7 text-center text-sm text-zinc-400">Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-lime-400 hover:text-lime-300">Daftar di sini</a></p>
     @endif
 
+    <p class="mt-4 text-center text-sm text-zinc-400">Punya venue olahraga? <a href="{{ route('tenant.register') }}" class="font-bold text-lime-400 hover:text-lime-300">Daftar sebagai mitra</a></p>
+
     <div class="mt-9 border-t border-white/10 pt-5 text-center text-xs leading-5 text-zinc-500">
         Login aman untuk pengelola platform dan operator venue Wangisport.
     </div>

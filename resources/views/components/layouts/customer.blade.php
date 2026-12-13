@@ -14,14 +14,14 @@
 
     <!-- Navbar / Header -->
     <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800/80 w-full">
-        <div class="w-full px-6 sm:px-8 lg:px-16 h-20 flex items-center justify-between gap-4">
+        <div class="w-full px-6 sm:px-8 lg:px-16 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex-1 flex items-center justify-start">
                 <a href="{{ route('home') }}" class="text-xl font-black tracking-wider text-white">
                     WANGI<span class="text-[#84CC16]">SPORT</span>
                 </a>
             </div>
 
-            <nav class="hidden md:flex items-center justify-center p-1.5 rounded-full bg-slate-900/90 border border-slate-800/90 text-xs lg:text-sm font-semibold text-slate-300 shadow-inner">
+            <nav class="hidden xl:flex items-center justify-center p-1.5 rounded-full bg-slate-900/90 border border-slate-800/90 text-xs lg:text-sm font-semibold text-slate-300 shadow-inner">
                 <a href="{{ route('home') }}"
                     class="px-4 py-2 rounded-full transition {{ request()->routeIs('home') ? 'bg-[#84CC16] text-slate-950 font-bold shadow-[0_0_20px_rgba(132,204,22,0.35)]' : 'hover:text-white' }}">
                     Beranda
@@ -32,26 +32,48 @@
                     Sewa Lapangan
                 </a>
 
-                <a href="#lapangan"
+                <a href="{{ route('customer.orders.index') }}"
                     class="px-4 py-2 rounded-full hover:text-white transition">
                     Pesanan Saya
                 </a>
 
-                <a href="#lapangan"
+                @if(auth()->user()?->hasRole('customer') && \Illuminate\Support\Facades\Route::has('customer.extra.notifications'))<a class="px-3 py-2 rounded-full hover:text-white" href="{{ route('customer.extra.notifications') }}">Notifikasi</a>@endif
+                <a href="{{ route('support.index') }}"
                     class="px-4 py-2 rounded-full hover:text-white transition">
-                    Kontak Kami
+                    Bantuan
                 </a>
             </nav>
 
-            <!-- 3. Bagian Kanan: Tombol CTA -->
+            <!-- Akun dan tombol keluar -->
             <div class="flex-1 flex items-center justify-end gap-3">
+                @auth
+                    @if(auth()->user()->hasRole('customer'))
+                        <a href="{{ route('customer.account.show') }}" class="inline-flex items-center gap-2 rounded-full border border-slate-700 px-3 py-2 text-xs font-bold transition hover:border-lime-400 {{ request()->routeIs('customer.account.*') ? 'text-lime-400' : 'text-white' }}">
+                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-lime-400/15 text-lime-400">{{ auth()->user()->initials() }}</span>
+                            Profil
+                        </a>
+                    @endif
+                    <form method="POST" action="{{ route('customer.account.logout') }}" class="shrink-0">
+                        @csrf
+                        <button type="submit" class="rounded-full border border-red-400/40 px-3 py-2 text-xs font-bold text-red-300 transition hover:bg-red-500/15">Logout</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="text-xs font-bold text-white hover:text-lime-400">Masuk</a>
+                @endauth
                 <a href="{{ route('customer.catalog') }}"
-                    class="px-5 py-2.5 bg-[#84CC16] hover:bg-[#A3E635] text-slate-950 font-extrabold text-xs sm:text-sm rounded-full transition shadow-[0_0_24px_rgba(132,204,22,0.3)]">
+                    class="hidden sm:inline-flex px-5 py-2.5 bg-[#84CC16] hover:bg-[#A3E635] text-slate-950 font-extrabold text-xs sm:text-sm rounded-full transition shadow-[0_0_24px_rgba(132,204,22,0.3)]">
                     Booking Sekarang &rarr;
                 </a>
             </div>
 
         </div>
+        <nav class="flex flex-wrap justify-center gap-5 border-t border-slate-800 px-4 py-3 text-xs font-semibold text-slate-300 xl:hidden">
+            <a href="{{ route('home') }}">Beranda</a>
+            <a href="{{ route('customer.catalog') }}">Sewa Lapangan</a>
+            <a href="{{ route('customer.orders.index') }}">Pesanan Saya</a>
+            @if(auth()->user()?->hasRole('customer') && \Illuminate\Support\Facades\Route::has('customer.extra.notifications'))<a href="{{ route('customer.extra.notifications') }}">Notifikasi</a>@endif
+            <a href="{{ route('support.index') }}">Bantuan</a>
+        </nav>
     </header>
 
     <!-- Konten Utama -->

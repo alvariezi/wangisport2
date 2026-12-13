@@ -207,7 +207,7 @@
 
                     {{-- Bagian Kanan: Tombol Aksi --}}
                     <div class="shrink-0">
-                        <a href="#"
+                        <a href="{{ route('tenant.register') }}"
                             class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#84CC16] hover:bg-[#A3E635] text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition shadow-[0_0_28px_rgba(132,204,22,0.35)]">
                             <span>Daftarkan Venue Sekarang</span>
                             <span>&rarr;</span>

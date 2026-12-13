@@ -7,6 +7,8 @@ use App\Models\Court;
 use App\Support\Tenancy\CurrentTenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TenantCourtController extends Controller
 {
@@ -95,8 +97,17 @@ class TenantCourtController extends Controller
     {
         $tenant = $currentTenant->get();
         abort_unless((int) $court->tenant_id === (int) $tenant->id, 404);
-        $path = $court->gambar;
-        $court->delete();
+        $path = DB::transaction(function () use ($court, $tenant) {
+            $locked = Court::where('tenant_id', $tenant->id)->whereKey($court->id)->lockForUpdate()->firstOrFail();
+            if (DB::table('booking_items')->where('court_id', $locked->id)->exists() ||
+                DB::table('court_maintenance_blocks')->where('court_id', $locked->id)->exists() ||
+                DB::table('timeslots')->where('court_id', $locked->id)->exists()) {
+                throw ValidationException::withMessages(['court' => 'Lapangan masih memiliki jadwal, riwayat booking atau maintenance. Nonaktifkan lapangan atau hapus jadwal/maintenance yang tidak diperlukan. Riwayat booking harus dipertahankan.']);
+            }
+            $path = $locked->gambar;
+            $locked->delete();
+            return $path;
+        }, 3);
         if ($path) Storage::disk('public')->delete($path);
         return redirect()->route('tenant.courts.manage')->with('success', 'Lapangan berhasil dihapus!');
     }

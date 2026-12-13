@@ -43,6 +43,12 @@ use App\Http\Controllers\Tenant\TenantCourtScheduleController;
 |--------------------------------------------------------------------------
 */
 
+// Registrasi mitra baru (khusus pengunjung yang belum login)
+Route::middleware('guest')->group(function () {
+    Route::get('/daftar-mitra', [\App\Http\Controllers\Tenant\TenantRegisterController::class, 'create'])->name('tenant.register');
+    Route::post('/daftar-mitra', [\App\Http\Controllers\Tenant\TenantRegisterController::class, 'store'])->middleware('throttle:5,1')->name('tenant.register.store');
+});
+
 // Halaman utama Wangisport
 Route::get(
     '/',
@@ -110,6 +116,8 @@ Route::get(
 */
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/bantuan', [\App\Http\Controllers\ComplaintController::class, 'index'])->name('support.index');
+    Route::post('/bantuan', [\App\Http\Controllers\ComplaintController::class, 'store'])->middleware('throttle:5,1')->name('support.store');
 
     /*
     |--------------------------------------------------------------------------
@@ -141,6 +149,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     */
 
     Route::prefix('customer')
+        ->middleware('role:customer')
         ->name('customer.')
         ->group(function () {
 
@@ -150,11 +159,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 [CustomerHomeController::class, 'index']
             )->name('dashboard');
 
-            // Katalog lapangan
-            Route::get(
-                '/sewa-lapangan',
-                [VenueCatalogController::class, 'index']
-            )->name('catalog');
+            // Katalog pelanggan (nama unik agar katalog publik tetap dapat diakses).
+            Route::get('/sewa-lapangan', [VenueCatalogController::class, 'index'])->name('catalog.auth');
 
             // Proses booking
             Route::post(
@@ -204,6 +210,26 @@ Route::middleware(['auth', 'verified'])->group(function () {
             | MANAJEMEN VENUE
             |--------------------------------------------------------------------------
             */
+
+            Route::get('/partner-applications', [\App\Http\Controllers\Admin\PartnerApplicationController::class, 'index'])->name('partner-applications.index');
+            Route::post('/partner-applications/{tenantId}/approve', [\App\Http\Controllers\Admin\PartnerApplicationController::class, 'approve'])->whereNumber('tenantId')->name('partner-applications.approve');
+            Route::post('/partner-applications/{tenantId}/reject', [\App\Http\Controllers\Admin\PartnerApplicationController::class, 'reject'])->whereNumber('tenantId')->name('partner-applications.reject');
+
+            Route::get('/reports', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('reports.index');
+            Route::get('/reports/export/{format}', [\App\Http\Controllers\Admin\ReportController::class, 'export'])->whereIn('format',['xlsx','pdf'])->name('reports.export');
+            Route::get('/revenue-chart', [\App\Http\Controllers\Admin\ReportController::class, 'chart'])->name('revenue-chart.index');
+            Route::get('/complaints', [\App\Http\Controllers\Admin\ComplaintController::class, 'index'])->name('complaints.index');
+            Route::patch('/complaints/{id}', [\App\Http\Controllers\Admin\ComplaintController::class, 'update'])->whereNumber('id')->name('complaints.update');
+            Route::get('/customers', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'customers'])->name('customers.index');
+            Route::get('/customers/{id}', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'customer'])->whereNumber('id')->name('customers.show');
+            Route::get('/bookings', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'bookings'])->name('bookings.index');
+            Route::get('/transactions', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'transactions'])->name('transactions.index');
+            Route::get('/platform-revenue', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'platformRevenue'])->name('platform-revenue.index');
+            Route::get('/tenant-revenue', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'tenantRevenue'])->name('tenant-revenue.index');
+            Route::get('/withdrawals', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'withdrawals'])->name('withdrawals.index');
+            Route::post('/customers/{id}/status', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'customerStatus'])->whereNumber('id')->name('customers.status');
+            Route::post('/withdrawals', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'requestWithdrawal'])->name('withdrawals.store');
+            Route::post('/withdrawals/{id}/review', [\App\Http\Controllers\Admin\AdminOperationsController::class, 'reviewWithdrawal'])->whereNumber('id')->name('withdrawals.review');
 
             // Menampilkan courts berdasarkan venue
             Route::get(
@@ -408,3 +434,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 */
 
 require __DIR__ . '/settings.php';
+require __DIR__ . '/customer-profile.php';
+require __DIR__ . '/tenant-operations.php';
+require __DIR__ . '/customer-extra.php';
+require __DIR__ . '/booking-lifecycle.php';
+require __DIR__ . '/tenant-direct-payments.php';
+require __DIR__ . '/midtrans-payments.php';
+require __DIR__ . '/midtrans-console.php';
+require __DIR__ . '/sandbox-finance-console.php';
+require __DIR__ . '/sandbox-finance.php';

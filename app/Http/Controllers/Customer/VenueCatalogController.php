@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class VenueCatalogController extends Controller
 {
-    public function showCourt(int $court)
+    public function showCourt(Request $request, int $court)
     {
         $courtData = DB::table('courts')
             ->join('tenants', 'courts.tenant_id', '=', 'tenants.id')
@@ -40,7 +40,14 @@ class VenueCatalogController extends Controller
 
         $startingPrice = $timeslots->min('base_price');
 
-        return view('customer.courts.show', compact('courtData', 'timeslots', 'startingPrice'));
+        $date = $request->query('date', now('Asia/Jakarta')->toDateString());
+        validator(['date'=>$date], ['date'=>'required|date_format:Y-m-d|after_or_equal:'.now('Asia/Jakarta')->toDateString()])->validate();
+        $dailySlots = BookingController::slots($court, $date);
+        $reviewQuery = DB::table('court_reviews')->where('court_id',$court);
+        $ratingCount = (clone $reviewQuery)->count();
+        $ratingAverage = (clone $reviewQuery)->avg('rating');
+        $courtReviews = $reviewQuery->latest('id')->limit(10)->get();
+        return view('customer.courts.show', compact('courtData', 'timeslots', 'startingPrice', 'date', 'dailySlots','ratingCount','ratingAverage','courtReviews'));
     }
     
     public function index(Request $request)

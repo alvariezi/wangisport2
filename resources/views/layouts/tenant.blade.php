@@ -179,6 +179,8 @@
 
                         @include('partials.sidebar-courts')
 
+                        @include('tenant.operations.navigation')
+
                     </nav>
 
                 </div>

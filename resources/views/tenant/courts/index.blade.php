@@ -24,6 +24,12 @@
         @endif
 
 
+        @if ($errors->any())
+            <div class="rounded-xl border border-red-800 bg-red-950 p-4 text-sm text-red-300">
+                @foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach
+            </div>
+        @endif
+
         <!-- Header Title & Tombol Tambah -->
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 

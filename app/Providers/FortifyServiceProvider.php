@@ -38,6 +38,20 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::createUsersUsing(CreateNewUser::class);
+        Fortify::authenticateUsing(function (Request $request) {
+            $user = \App\Models\User::where(Fortify::username(), $request->input(Fortify::username()))->first();
+            if (!$user || !\Illuminate\Support\Facades\Hash::check((string) $request->input('password'), $user->password)) return null;
+            if ($user->role === 'tenant') {
+                $tenantId = \Illuminate\Support\Facades\DB::table('user_tenant_roles')->where('user_id',$user->id)->value('tenant_id');
+                $application = \Illuminate\Support\Facades\DB::table('tenants as t')->join('venues as v','v.id','=','t.venue_id')->where('t.id',$tenantId)->whereNull('t.deleted_at')->select('t.approval_status','t.status','v.status as venue_status')->first();
+                if ($application?->approval_status === 'pending') $message = 'Pendaftaran mitra sedang menunggu persetujuan Master Admin.';
+                elseif ($application?->approval_status === 'rejected') $message = 'Pengajuan mitra ditolak. Hubungi admin Wangisport.';
+                elseif (!$user->isActive() || !$application || $application->status !== 'active' || $application->venue_status !== 'active') $message = 'Akun mitra belum aktif. Hubungi admin Wangisport.';
+                if (isset($message)) throw \Illuminate\Validation\ValidationException::withMessages([Fortify::username() => $message]);
+            }
+            if (!$user->isActive()) throw \Illuminate\Validation\ValidationException::withMessages([Fortify::username() => 'Akun tidak aktif. Hubungi admin Wangisport.']);
+            return $user;
+        });
     }
 
     /**
