@@ -123,7 +123,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
                     <!-- Card 1: Mini Soccer -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Mini Soccer.png') }}" alt="Mini Soccer" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-500">
@@ -144,7 +144,7 @@
                     </a>
 
                     <!-- Card 2: Badminton -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Badminton.png') }}" alt="Badminton" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -165,7 +165,7 @@
                     </a>
 
                     <!-- Card 3: Padel -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Padel.png') }}" alt="Padel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -186,7 +186,7 @@
                     </a>
 
                     <!-- Card 4: Basket -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Basket.png') }}" alt="Basket" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -207,7 +207,7 @@
                     </a>
 
                     <!-- Card 5: Futsal -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Futsal.png') }}" alt="Futsal" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-500">
@@ -228,7 +228,7 @@
                     </a>
 
                     <!-- Card 6: Sepak Bola -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Sepak Bola.png') }}" alt="Sepak Bola" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-500 mb-50">
@@ -249,7 +249,7 @@
                     </a>
 
                     <!-- Card 7: Tenis  -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Tenis.png') }}" alt="Tenis" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-500">
@@ -270,7 +270,7 @@
                     </a>
 
                     <!-- Card 8: Renang -->
-                    <a href="#" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
+                    <a href="{{ route('customer.catalog') }}" class="bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden hover:border-[#84CC16]/50 transition group flex flex-col justify-between shadow-xl block">
                         <div>
                             <div class="h-48 relative overflow-hidden bg-slate-800">
                                 <img src="{{ asset('Rekomendasi Olahraga/Renang.png') }}" alt="Renang" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition duration-500">

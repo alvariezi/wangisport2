@@ -44,6 +44,7 @@
                         <option value="padel" {{ $activeCat === 'padel' ? 'selected' : '' }}>Padel</option>
                         <option value="basket" {{ $activeCat === 'basket' ? 'selected' : '' }}>Basket</option>
                         <option value="tenis" {{ $activeCat === 'tenis' ? 'selected' : '' }}>Tenis</option>
+                        <option value="renang" {{ $activeCat === 'Renang' ? 'selected' : '' }}>Renang</option>
                     </select>
                 </div>
 
