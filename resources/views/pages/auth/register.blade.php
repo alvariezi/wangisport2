@@ -34,7 +34,7 @@
     <main class="mx-auto w-full max-w-6xl px-5 pt-4 pb-12 sm:px-8 sm:pt-6 sm:pb-16">
         <div class="mx-auto max-w-2xl text-center">
             <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-lime-400/30 bg-lime-950/65 px-3.5 py-1 text-[11px] font-bold tracking-wider text-lime-300 uppercase">
-                <span class="h-2 w-2 rounded-full bg-[#9be114]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#84CC16] animate-pulse"></span>
                 Platform Reservasi Olahraga
             </div>
 
